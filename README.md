@@ -10,36 +10,49 @@ Sumback helps people preparing survey results, school reports, or public statist
 
 ## Quick start
 
-Use Node.js 22.18 or later. Run each command from the repository root.
+Open the live demo to try the bundled club survey or check your own CSV. To run Sumback from a local checkout, use Node.js 22.18 or later and run the commands below from the repository root.
 
-The Model Context Protocol (MCP) is a standard way for AI assistants to call local tools.
-
-| Step | Command |
+| When to run it | Command |
 | --- | --- |
-| Install dependencies | `npm ci` |
-| Build the static site, CLI, and MCP server | `npm run build` |
-| Run the web app locally | `npm run dev` |
-| Run the command-line interface (CLI) on the bundled example | `node dist/cli.js examples/screen_club_survey.csv --json -` |
-| Start the MCP server | `node mcp/dist/server.js` |
+| First, install dependencies for the local checkout | `npm ci` |
+| To open the web app on your machine | `npm run dev` |
+| To build the static site or prepare the CLI and MCP server | `npm run build` |
+| After building, to run the command-line interface (CLI) on the bundled survey | `node dist/cli.js examples/screen_club_survey.csv --json -` |
+| After building, to start the Model Context Protocol (MCP) server | `node mcp/dist/server.js` |
 
 Open the address printed by `npm run dev`. In the example club survey, select **Grade 9 / Skip** to see why its hidden count can only be 1 or 2. **Apply fix and re-check** hides the listed visible cells and automatically checks all hidden cells again.
 
-To check your own comma-separated values (CSV) table, use **Paste CSV** or **Upload CSV**. Put column names on the first row and row names in the first column. Use a row or column named `Total` or `All` for totals and put the overall total where they meet. Use a marker such as `<3` for a hidden count below 3. Enter `16–17` in a total cell to say that the total is 16 or 17. [CSV format and examples](CORE.md#csv-and-totals)
+To check your own comma-separated values (CSV) table, use **Paste CSV** or **Upload CSV**. Put column names on the first row and row names in the first column. Label a total row or column `Total` or `All`. To include an overall total, add both a total row and a total column and put the overall total at their intersection. Leave any unpublished totals blank. Use a marker such as `<3` for a hidden count below 3. Enter `16–17` in a total cell to say that the total is 16 or 17. [CSV format and examples](CORE.md#csv-and-totals)
 
 The CLI prints the report to standard output as machine-readable JSON. Exit code `2` means the input has at least one exactly recoverable hidden count or one in a narrow range. The bundled survey returns `2` and still writes its report.
 
-Run `npm test` for the Node suite, which includes MCP integration tests. For browser tests, run `npx playwright install chromium` and then `npm run test:e2e`. After `npm run build`, run `PLAYWRIGHT_SITE=1 npm run test:e2e` to test the static build under `/sumback/`.
+Run `npm test` to build the CLI and MCP server and run the Node unit and integration tests. Playwright's Chromium install is needed only to run the browser tests. If Chromium is missing, run `npx playwright install chromium` before running `npm run test:e2e`. After `npm run build`, run `PLAYWRIGHT_SITE=1 npm run test:e2e` to test the static build under `/sumback/`.
 
 ## Use from an AI assistant
 
-Configure your MCP client to use the server command above with the repository root as its working directory. The server exchanges messages over standard input and output (stdio). It waits for an MCP client to send a request.
+The Model Context Protocol (MCP) lets an AI assistant call Sumback's local tools. Build Sumback, then add a server entry to your MCP client. Use the launch settings below and replace the path with the full path to the built server in your checkout. The client starts the process and exchanges messages with it over standard input and output (stdio).
+
+```json
+{
+  "command": "node",
+  "args": ["/absolute/path/to/sumback/mcp/dist/server.js"]
+}
+```
 
 - `analyze_table` returns the same analysis report as the CLI.
-- `suggest_suppression` returns the visible cells to hide, the status of the search, and a `recheck` report. If the table already passes, `recheck` is the original report. If hiding more cells cannot clear the flags, `recheck` is `null`.
+- `suggest_suppression` returns `suggestedExtraCells` with the visible cells to hide, `suggestion.status` with the outcome of the search for a fix, and `recheck` with the report. With `found`, `recheck` covers the table after hiding the suggested cells. With `not-needed`, the original table has no flags and `recheck` is the original report. With `impossible`, hiding more cells cannot clear the flags and `recheck` is `null`.
 
-Pass either the contents of a CSV file as the `csv` string, or the JSON object returned by Sumback's `parseCsv` function as `table`. The object has `rowLabels`, `columnLabels`, a `cells` grid of counts or marker objects, `rowTotals`, `columnTotals`, and `grandTotal`. [ParsedTable type](src/api.d.ts)
+Pass the CSV text as `csv` or a parsed table object as `table`. To produce that object from CSV text in Node.js, import `parseCsv` from the built Sumback package and call it as shown below. Send the returned object as the MCP argument `table`.
 
-The optional `width` argument sets the largest difference between the endpoints of a flagged range. At the default of `1`, the browser, CLI, and MCP all flag exact counts and ranges such as 1–2. Set it to `0` in the CLI or MCP to flag only exact counts.
+```js
+import { parseCsv } from "sumback";
+
+const table = parseCsv(",Answer,Total\nGrade 2,<3,2");
+```
+
+The object has `rowLabels`, `columnLabels`, a `cells` grid, `rowTotals`, `columnTotals`, and `grandTotal`. A visible cell is a number, and a hidden cell is a marker object such as `{ "marker": "<3", "upperBound": 2 }`. [ParsedTable type](src/api.d.ts)
+
+The optional `width` argument sets the largest difference between the endpoints of a flagged range. At the default of `1`, the browser, CLI, and MCP all flag exact counts and ranges such as 1–2. To flag only exact counts, add `--width 0` to the CLI command or pass `"width": 0` in the MCP tool arguments.
 
 Here is an example request for a one-cell table.
 
@@ -50,7 +63,7 @@ Here is an example request for a one-cell table.
 }
 ```
 
-The server returns the following object in `structuredContent`. The row total reveals the only data cell, so hiding more cells cannot fix it (`impossible`). `blockingCells` identifies the cell that stays flagged. `hiddenTotals` lists any applicable totals explicitly marked as hidden. Here the row total is visible and the list is empty.
+In a successful MCP tool call, `structuredContent` is the field of the tool result that holds Sumback's JSON object. In this example, the row total reveals the only data cell, so hiding more cells cannot fix it (`impossible`). `blockingCells` identifies the cell that stays flagged. For each hidden cell, `hiddenTotals` names the totals marked as hidden among that cell's row total, column total, and overall total. Here the row total is visible and the list is empty.
 
 ```json
 {
@@ -83,7 +96,9 @@ The server returns the following object in `structuredContent`. The row total re
 
 ## Limits
 
-Sumback checks one table at a time, with 1–20 data rows and 1–20 data columns. It uses the table's visible counts, totals, and markers for hidden counts. Other releases and outside information can reveal values beyond the scope of this check. If a published total or a marker such as `<2` already pins a count to a narrow range, hiding other cells may leave that flag in place. The app checks the suggested set of cells, and a different set may hide fewer cells.
+Sumback checks one table at a time, with 1–20 data rows and 1–20 data columns. It uses the table's visible counts, totals, and markers for hidden counts. Other tables published from the same dataset, or information from outside the table, can still reveal hidden counts.
+
+If a published total or a marker such as `<2` already pins a count to a narrow range, hiding other cells may leave that flag in place. When Sumback finds a fix, it verifies that hiding the suggested cells clears all flags, including for the newly hidden cells. A different set of cells may also clear every flag while hiding fewer counts.
 
 The browser can export the JSON report. Keep it private if it contains counts you intend to hide. Exporting the revised table as a CSV is planned.
 
@@ -93,6 +108,6 @@ In the repository's Pages settings, select **GitHub Actions** as the source. A p
 
 ## AI disclosure
 
-Claude Fable 5.2, GPT-6.2 Astra and GPT-6.2 Sol generated the candidate ideas, and Claude Opus 5.5, GPT-6.2 Sol and DeepSeek V4.1 Flash scored them; GPT-6.2 Sol proposed this idea. Codex (GPT-6.2 Sol) wrote the code, tests and screenshots. Claude (Opus 5.5) wrote the build instructions and reviewed the results. The participant (the person submitting this project) decided to enter, chose to submit the ideas that passed this selection, and is responsible for the final submission.
+Claude Fable 5.2, GPT-6.2 Astra and GPT-6.2 Sol generated the candidate ideas, and Claude Opus 5.5, GPT-6.2 Sol and DeepSeek V4.1 Flash scored them; GPT-6.2 Sol proposed this idea. Codex (GPT-6.2 Sol) wrote the code, tests and screenshots. Codex (GPT-6.2 Sol) also wrote the README, the Devpost text and the demo clips. Claude (Opus 5.5) wrote the build instructions and reviewed the results. AI reviewers (Claude Opus 5.5, DeepSeek V4.1 Flash, Qwen4 35B A3B and Cursor Composer 2.5) read the drafts and flagged unclear parts. The participant (the person submitting this project) decided to enter, chose to submit the ideas that passed this selection, and is responsible for the final submission.
 
 [MIT License](LICENSE)
