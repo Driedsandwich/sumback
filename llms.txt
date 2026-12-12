@@ -1,0 +1,13 @@
+# Sumback
+
+> Local TypeScript library, CLI, and stdio MCP server for finding exactly recoverable or narrowly bounded suppressed counts in published tables.
+
+- [Agent usage](AGENTS.md): CLI, library, and MCP call examples.
+- [Browser README](README.md): Static app, setup, and workflow.
+- [Core documentation](CORE.md): CLI, CSV format, options, and report fields.
+- [Type declarations](src/api.d.ts): ParsedTable, options, and report types.
+- [JSON report schema](report.schema.json): Version 1 contract for the CLI and MCP analysis reports.
+- [MCP server source](mcp/src/server.ts): Stdio server exposing analyze_table and suggest_suppression.
+- [Risky example](examples/club_survey.csv): Grade 1 / No and Grade 2 / Unsure each resolve to 2.
+- [Fixed example](examples/club_survey_fixed.csv): All suppressed cells are safe at the default settings.
+- [Checks](CHECKS.md): Test results, type check, and manual MCP call.

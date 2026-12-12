@@ -1,0 +1,23 @@
+:root {
+  /* table_C2 · Disclosure warning. Core colors are from COLORS.md. */
+  --background: #FEFEFE;
+  --surface: #FEFEFE;
+  --text: #040B23;
+  --accent: #274691;
+  --accent-hover: #1C3677;
+  --on-accent: #FEFEFE;
+  --exact-fill: #FED8A1;
+  --exact-text: #331403;
+  --hatch-line: #FAB766;
+  --hatch-fill: #FEDCA2;
+
+  /* Neutral chrome and totals follow table_C2, with darker control borders. */
+  --header-fill: #E9ECF1;
+  --totals-fill: #DFE8FA;
+  --grid-line: #A4ADBB;
+  --control-line: #768196;
+  --muted-text: #4B566E;
+  --error-text: #8C251C;
+  --backdrop: #040B2370;
+  --clear: transparent;
+}

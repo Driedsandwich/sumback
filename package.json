@@ -1,0 +1,70 @@
+{
+  "name": "sumback",
+  "version": "1.0.0",
+  "description": "Exact disclosure checks for suppressed cells in published count tables.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./report.schema.json": "./report.schema.json"
+  },
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "sumback": "./dist/cli.js",
+    "sumback-mcp": "./mcp/dist/server.js"
+  },
+  "files": [
+    "dist/*.js",
+    "dist/*.d.ts",
+    "src",
+    "test",
+    "mcp",
+    "examples",
+    "build.mjs",
+    "benchmark.mjs",
+    "tsconfig.json",
+    "report.schema.json",
+    "AGENTS.md",
+    "llms.txt",
+    "NOTES.md",
+    "CHECKS.md",
+    "CORE.md",
+    "CORE-CHECKS.md"
+  ],
+  "workspaces": [
+    "mcp"
+  ],
+  "scripts": {
+    "build": "npm run build:web && npm run build:core",
+    "build:web": "vite build",
+    "test": "npm run build:core && node --test",
+    "bench": "node benchmark.mjs",
+    "prepack": "npm run build:core",
+    "dev": "vite",
+    "build:core": "node --disable-warning=ExperimentalWarning build.mjs",
+    "test:e2e": "playwright test",
+    "video:record": "playwright test --config playwright.video.config.ts",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "privacy",
+    "statistical-disclosure",
+    "suppression",
+    "csv"
+  ],
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "1.64.1",
+    "@types/node": "^22.20.8",
+    "playwright-core": "1.64.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.2"
+  }
+}

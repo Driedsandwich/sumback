@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description">
+    <title></title>
+  </head>
+  <body>
+    <header class="masthead">
+      <h1 id="product-name"></h1>
+      <div class="actions" role="group" aria-label="Table actions">
+        <button id="paste" type="button">Paste CSV</button>
+        <button id="upload" type="button">Upload CSV</button>
+        <input id="csv-file" type="file" accept=".csv,text/csv" aria-label="CSV file" hidden>
+        <button id="mark" type="button" aria-pressed="false" disabled>Mark hidden</button>
+        <button id="export" type="button" disabled>Export JSON</button>
+      </div>
+    </header>
+    <main>
+      <h2 id="table-title"></h2>
+      <p id="page-error" class="error" role="alert" hidden></p>
+      <div class="workspace">
+        <section class="table-area" aria-labelledby="table-title">
+          <p id="table-keys" class="sr-only">Use the arrow keys to move between counts. Press Enter or Space to select a count.</p>
+          <div id="table-scroll" class="table-scroll" tabindex="0" role="region" aria-label="Count table" aria-describedby="table-keys">
+            <table id="count-table" aria-labelledby="table-title"></table>
+          </div>
+          <div class="table-notes">
+            <p id="table-note"></p>
+            <p id="legend" hidden><span class="legend-swatch" aria-hidden="true"></span> Hatched cells are exactly recoverable</p>
+            <button id="example" class="text-button" type="button">Load example</button>
+          </div>
+        </section>
+        <aside class="details" aria-labelledby="detail-title">
+          <div class="cell-detail" tabindex="0" role="group" aria-labelledby="detail-title">
+            <h2 id="detail-title">Checking table…</h2>
+            <div id="detail-content"></div>
+          </div>
+          <section id="fix" class="fix" aria-labelledby="fix-title" hidden></section>
+        </aside>
+      </div>
+      <p id="announcement" class="sr-only" role="status"></p>
+    </main>
+    <dialog id="paste-dialog" aria-labelledby="paste-title">
+      <form id="paste-form">
+        <h2 id="paste-title">Paste CSV</h2>
+        <p id="csv-help">Use the first row for column names and the first column for row names. Counts such as &lt;3 are treated as hidden.</p>
+        <label for="csv-text">CSV text</label>
+        <textarea id="csv-text" rows="9" spellcheck="false" aria-describedby="csv-help" required autofocus></textarea>
+        <p id="paste-error" class="error" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button id="cancel-paste" type="button">Cancel</button>
+          <button id="submit-paste" class="primary" type="submit">Check table</button>
+        </div>
+      </form>
+    </dialog>
+    <script type="module" src="/src/browser/app.ts"></script>
+  </body>
+</html>
