@@ -93,4 +93,4 @@ The search keeps all input totals and original suppression markers fixed. It tri
 - [Fixed club survey](examples/club_survey_fixed.csv) shows a two-cell secondary suppression that makes all four suppressed cells safe with the default options.
 - [Rectangle](examples/rectangle.csv) shows four hidden counts with linked ranges. The published margins leave all four safe at the default width.
 
-Run `npm ci` to install the MCP and development dependencies, then `npm test` to rebuild and execute the Node test suite. Run `npm run bench` to repeat the [measurements in NOTES.md](NOTES.md). See [current verification](CHECKS.md) and the [original core verification](CORE-CHECKS.md).
+Run `npm ci` to install the MCP and development dependencies, then `npm test` to rebuild and execute the Node test suite. Run `npm run bench` to time the checker on your machine.

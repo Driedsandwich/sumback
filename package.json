@@ -32,10 +32,7 @@
     "report.schema.json",
     "AGENTS.md",
     "llms.txt",
-    "NOTES.md",
-    "CHECKS.md",
-    "CORE.md",
-    "CORE-CHECKS.md"
+    "CORE.md"
   ],
   "workspaces": [
     "mcp"
@@ -49,7 +46,6 @@
     "dev": "vite",
     "build:core": "node --disable-warning=ExperimentalWarning build.mjs",
     "test:e2e": "playwright test",
-    "video:record": "playwright test --config playwright.video.config.ts",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit"
   },

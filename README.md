@@ -6,8 +6,6 @@ Sumback helps people preparing survey results, school reports, or public statist
 
 ![Sumback showing an example club survey where a column total reveals a hidden count of 2](screenshots/01-example-exact.png)
 
-[Watch the 1:55 demo](video/sumback-demo.mp4)
-
 ## Quick start
 
 Open the live demo to try the bundled club survey or check your own CSV. To run Sumback from a local checkout, use Node.js 22.18 or later and run the commands below from the repository root.
@@ -108,6 +106,6 @@ In the repository's Pages settings, select **GitHub Actions** as the source. A p
 
 ## AI disclosure
 
-Claude Fable 5.2, GPT-6.2 Astra and GPT-6.2 Sol generated the candidate ideas, and Claude Opus 5.5, GPT-6.2 Sol and DeepSeek V4.1 Flash scored them; GPT-6.2 Sol proposed this idea. Codex (GPT-6.2 Sol) wrote the code, tests and screenshots. Codex (GPT-6.2 Sol) also wrote the README, the Devpost text and the demo clips. Claude (Opus 5.5) wrote the build instructions and reviewed the results. AI reviewers (Claude Opus 5.5, DeepSeek V4.1 Flash, Qwen4 35B A3B and Cursor Composer 2.5) read the drafts and flagged unclear parts. The participant (the person submitting this project) decided to enter, chose to submit the ideas that passed this selection, and is responsible for the final submission.
+Claude Fable 5.2, GPT-6.2 Astra and GPT-6.2 Sol generated the candidate ideas, and Claude Opus 5.5, GPT-6.2 Sol and DeepSeek V4.1 Flash scored them; GPT-6.2 Sol proposed this idea. Codex (GPT-6.2 Sol) wrote the code, tests and screenshots. Codex (GPT-6.2 Sol) also wrote the README, the Devpost text and the demo clips. Claude (Opus 5.5) wrote the build instructions, reviewed the results and made small documentation fixes. AI reviewers (Claude Opus 5.5, DeepSeek V4.1 Flash, Qwen4 35B A3B and Cursor Composer 2.5) read the drafts and flagged unclear parts. The participant (the person submitting this project) decided to enter, chose to submit the ideas that passed this selection, and is responsible for the final submission.
 
 [MIT License](LICENSE)

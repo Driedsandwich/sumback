@@ -10,4 +10,4 @@
 - [MCP server source](mcp/src/server.ts): Stdio server exposing analyze_table and suggest_suppression.
 - [Risky example](examples/club_survey.csv): Grade 1 / No and Grade 2 / Unsure each resolve to 2.
 - [Fixed example](examples/club_survey_fixed.csv): All suppressed cells are safe at the default settings.
-- [Checks](CHECKS.md): Test results, type check, and manual MCP call.
+- [Tests](test/check.test.mjs): Node tests for the checker. Run `npm test`.

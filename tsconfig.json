@@ -8,5 +8,5 @@
     "types": ["node", "vite/client"],
     "resolveJsonModule": true
   },
-  "include": ["src/**/*.ts", "mcp/src/**/*.ts", "vite.config.ts", "playwright*.config.ts", "e2e/**/*.ts", "video/**/*.ts"]
+  "include": ["src/**/*.ts", "mcp/src/**/*.ts", "vite.config.ts", "playwright*.config.ts", "e2e/**/*.ts"]
 }
