@@ -1,6 +1,6 @@
 # Sumback
 
-[Live demo](https://driedsandwich.github.io/sumback/) · [GitHub repository](https://github.com/Driedsandwich/sumback)
+[Live demo](https://driedsandwich.github.io/sumback/) · [Demo video](https://youtu.be/Gb7BvWXwrvQ) · [GitHub repository](https://github.com/Driedsandwich/sumback)
 
 Sumback helps people preparing survey results, school reports, or public statistics check a count table before publishing it. The app uses row, column, and overall totals to find hidden counts that can be recovered exactly or narrowed to two consecutive values, such as 1 or 2. It explains each flag, suggests visible cells to hide, and re-checks the table locally in the browser.
 
@@ -106,6 +106,6 @@ In the repository's Pages settings, select **GitHub Actions** as the source. A p
 
 ## AI disclosure
 
-Claude Fable 5.2, GPT-6.2 Astra and GPT-6.2 Sol generated the candidate ideas, and Claude Opus 5.5, GPT-6.2 Sol and DeepSeek V4.1 Flash scored them; GPT-6.2 Sol proposed this idea. Codex (GPT-6.2 Sol) wrote the code, tests and screenshots. Codex (GPT-6.2 Sol) also wrote the README, the Devpost text and the demo clips. Claude (Opus 5.5) wrote the build instructions, reviewed the results and made small documentation fixes. AI reviewers (Claude Opus 5.5, DeepSeek V4.1 Flash, Qwen4 35B A3B and Cursor Composer 2.5) read the drafts and flagged unclear parts. The participant (the person submitting this project) decided to enter, chose to submit the ideas that passed this selection, and is responsible for the final submission.
+Claude Fable 5.2, GPT-6.2 Astra and GPT-6.2 Sol generated the candidate ideas, and Claude Opus 5.5, GPT-6.2 Sol and DeepSeek V4.1 Flash scored them; GPT-6.2 Sol proposed this idea. Codex (GPT-6.2 Sol) wrote the code, tests and screenshots. Codex (GPT-6.2 Sol) also wrote the README, the Devpost text and the program that renders the demo video from captures of the running app. Claude (Opus 5.5) wrote the build instructions and the video script, reviewed the results and made small documentation fixes. The narration is a synthetic voice (Kokoro). AI reviewers (Claude Opus 5.5, DeepSeek V4.1 Flash, Qwen4 35B A3B and Cursor Composer 2.5) read the drafts and flagged unclear parts. The participant (the person submitting this project) decided to enter, chose to submit the ideas that passed this selection, and is responsible for the final submission.
 
 [MIT License](LICENSE)
